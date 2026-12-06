@@ -179,9 +179,10 @@ export function HeroSection({
               <Image
                 src="/profile-image.jpeg"
                 alt={`Photo of ${name}`}
-                width={400}
-                height={440}
-                className="aspect-[4/4.5] w-full rounded-[1.75rem] object-cover"
+                width={1254}
+                height={1254}
+                sizes="(max-width: 448px) calc(100vw - 4rem), 384px"
+                className="aspect-square w-full rounded-[1.75rem] object-cover"
                 priority
                 data-ai-hint="profile photo"
               />

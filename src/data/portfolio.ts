@@ -53,7 +53,8 @@ export interface ProblemSolvingProfile {
 export interface EducationData {
   degree: string;
   institution: string;
-  years: string;
+  academicSession: string;
+  graduationYear: string;
 }
 
 export interface AchievementsData {
@@ -80,11 +81,11 @@ export interface PortfolioData {
 
 export const portfolioData: PortfolioData = {
   name: "Showvike Mondal Ovi",
-  title: "Software Engineer",
+  title: "Full-Stack Software Engineer",
   headline:
     "Building full-stack products, Shopify experiences, and scalable web platforms.",
   summary:
-    "Full-stack software engineer with over 2 years of professional experience building scalable web platforms and Shopify products. Strong in ReactJS, NextJS, JavaScript, TypeScript, Shopify, NodeJS, and ExpressJS, with hands-on AWS experience across Cognito, AppSync, Amplify, Lambda, S3, DynamoDB, and SES. I care about clean implementation, performance, SEO, and maintainable product delivery.",
+    "Full-stack software engineer with 3+ years of professional experience building and maintaining production web applications. I work with React, Next.js, TypeScript, Node.js, and Express.js across Shopify apps, AWS-backed recruitment systems, social platforms, and event ticketing.",
   availability:
     "Open to Software Engineer, Full-Stack Engineer, and Shopify-focused roles where I can contribute to scalable product work and modern web delivery.",
   openToRoles: [
@@ -100,21 +101,21 @@ export const portfolioData: PortfolioData = {
     resumeUrl,
   },
   stats: [
-    { value: "2+ Years", label: "production software delivery" },
-    { value: "7M+ Users", label: "platform scale handled in migration work" },
-    { value: "5 Roles", label: "role-based product workflows" },
-    { value: "৳4 Crore+", label: "ticket sales supported by coupon flows" },
+    { value: "3+ Years", label: "production software delivery" },
+    { value: "7M+", label: "registered users on the social platform" },
+    { value: "Multi-role", label: "global recruitment platform" },
+    { value: "BDT 40M+", label: "single-event ticket sales" },
   ],
   skills: {
     core: [
       "JavaScript",
       "TypeScript",
-      "ReactJS",
-      "NextJS",
+      "React",
+      "Next.js",
       "Shopify",
-      "NodeJS",
-      "ExpressJS",
-      "TailwindCSS",
+      "Node.js",
+      "Express.js",
+      "Tailwind CSS",
       "REST API",
     ],
     platform: [
@@ -132,6 +133,9 @@ export const portfolioData: PortfolioData = {
       "AWS SES",
       "Mongoose",
       "JWT",
+      "Azure Blob Storage",
+      "Shopify Functions",
+      "Webhooks",
       "TanStack Query",
       "Material UI",
       "Polaris",
@@ -154,26 +158,26 @@ export const portfolioData: PortfolioData = {
       location: "Mirpur DOHS, Dhaka",
       dates: "August 2025 – Present",
       scope:
-        "Shopify theme and app development focused on reusable storefront architecture, merchant workflows, and third-party integrations.",
+        "Full-stack e-commerce development in a modular monorepo using React, Node.js, Express.js, MongoDB, and Shopify APIs.",
       highlights: [
-        "Build and maintain custom Shopify themes and apps across storefront and admin experiences.",
-        "Work across Liquid, JavaScript, CSS, ReactJS, and Polaris for merchant-facing delivery.",
-        "Create reusable components and connect third-party services through Shopify REST and GraphQL APIs.",
-        "Turn Figma designs into responsive builds while improving performance, SEO, and usability.",
+        "Build merchant dashboards, Shopify Admin Extensions, and Theme App Extensions. Maintain Checkout Extensions, Shopify Functions, and Web Pixels.",
+        "Implement REST and GraphQL APIs, authentication, webhooks, and third-party integrations.",
+        "Design MongoDB schemas and integrate Shopify metafields and metaobjects for merchant workflows.",
+        "Migrated image storage to Azure Blob Storage and updated upload and retrieval workflows.",
       ],
     },
     {
-      role: "Jr. Software Engineer",
+      role: "Junior Software Engineer",
       company: "Doodle Inc.",
       location: "Mirpur DOHS, Dhaka",
       dates: "November 2023 – July 2025",
       scope:
-        "Full-stack product work across hiring, social, and ticketing platforms built with NextJS, NodeJS, and AWS-backed services.",
+        "Full-stack product work across hiring, social, and ticketing platforms built with Next.js, Node.js, and AWS-backed services.",
       highlights: [
-        "Developed responsive interfaces with ReactJS and NextJS for production web products.",
-        "Built server-side features with NodeJS and supported role-based product workflows.",
-        "Collaborated through GitHub, code review, and Agile delivery processes.",
-        "Deployed and monitored cloud-hosted applications with a focus on stability and performance.",
+        "Built recruitment features with React, Next.js, TypeScript, and AWS serverless services.",
+        "Implemented GraphQL resolvers, Lambda functions, DynamoDB models, and role-based access using Cognito and AppSync.",
+        "Contributed to a React-to-Next.js migration and investor analytics reporting.",
+        "Implemented coupon management and collaborated on checkout validation for a concert ticketing platform.",
       ],
     },
     {
@@ -184,40 +188,38 @@ export const portfolioData: PortfolioData = {
       scope:
         "Frontend, backend, database, and deployment work for client portfolio, e-commerce, and HRM systems.",
       highlights: [
-        "Developed frontend and backend features using ReactJS, NodeJS, ExpressJS, MongoDB, and MySQL.",
-        "Worked on live applications across portfolio, e-commerce, and internal business tools.",
-        "Supported deployment, maintenance, and team collaboration through Git and GitHub.",
+        "Built responsive portfolio sites with content management dashboards, REST APIs, and JWT authentication.",
+        "Built an e-commerce platform with order and payment flows and an HR system with MySQL and role-based access.",
+        "Deployed and maintained web applications and collaborated on code reviews and functional testing.",
       ],
     },
   ],
   featuredProjects: [
     {
-      name: "Custom Shopify Stores & Themes",
+      name: "Shopify Storefront Extensions",
       company: "Zecodeek IT Ltd",
       category: "Shopify Storefronts",
-      impact: "Merchant-manageable storefront architecture.",
+      impact: "Storefront features within Shopify themes.",
       summary:
-        "Custom Shopify storefronts built for flexible sections, responsive layouts, and easier merchant control.",
+        "Theme App Extensions and product quick view for Shopify storefronts.",
       proofPoints: [
         {
           label: "Challenge",
-          text: "Merchants needed tailored storefront experiences without depending on developers for routine content and layout updates.",
+          text: "Storefronts needed app-provided features and a way to preview products without leaving the current page.",
         },
         {
           label: "Contribution",
-          text: "Built custom themes and reusable dynamic sections with Shopify Liquid, JavaScript, CSS, ReactJS, and Polaris.",
+          text: "Developed Theme App Extensions and implemented product quick view with the Shopify Section Rendering API.",
         },
         {
           label: "Result",
-          text: "Delivered storefronts with more manageable content workflows and stronger performance, SEO, and usability.",
+          text: "Enabled shoppers to preview product details directly from the storefront.",
         },
       ],
       stack: [
         "Shopify Liquid",
-        "JavaScript",
-        "CSS",
-        "ReactJS",
-        "Polaris",
+        "Theme App Extensions",
+        "Section Rendering API",
       ],
     },
     {
@@ -234,18 +236,19 @@ export const portfolioData: PortfolioData = {
         },
         {
           label: "Contribution",
-          text: "Built app interfaces and backend flows for admin dashboards, product and order management, and REST and GraphQL API integrations.",
+          text: "Built merchant dashboards, Admin Extensions, webhooks, and App Proxy endpoints. Migrated image uploads and retrieval to Azure Blob Storage.",
         },
         {
           label: "Result",
-          text: "Delivered custom Shopify tooling that supported day-to-day operations in a single merchant-focused workflow.",
+          text: "Supported merchant operations including referral code validation, multi-store data management, and order pagination.",
         },
       ],
       stack: [
-        "ReactJS",
-        "NodeJS",
-        "ExpressJS",
+        "React",
+        "Node.js",
+        "Express.js",
         "Shopify APIs (REST & GraphQL)",
+        "Azure Blob Storage",
         "Polaris",
         "MongoDB",
       ],
@@ -254,27 +257,27 @@ export const portfolioData: PortfolioData = {
       name: "Global Job Portal",
       company: "Doodle Inc.",
       category: "Multi-Role Platform",
-      impact: "Global job product with 5 user roles.",
+      impact: "Global job portal with role-based access.",
       summary:
         "A role-based hiring platform combining admin tooling, search, notifications, email updates, and payments.",
       proofPoints: [
         {
           label: "Challenge",
-          text: "The platform had to support 5 user roles, complex access rules, admin operations, advanced search, and payment flows in one product.",
+          text: "The hiring platform needed role-based access and workflows for candidates, agencies, and employers.",
         },
         {
           label: "Contribution",
-          text: "Built role-based workflows, candidate-agency tagging, employer invite flows, notifications, email updates, and Amazon Payfort integration.",
+          text: "Built candidate-agency tagging and employer invitations. Implemented GraphQL notifications and AWS SES emails and collaborated on Amazon Payfort integration.",
         },
         {
           label: "Result",
-          text: "Shipped a production hiring platform with complex multi-role workflows and operational tooling for global use.",
+          text: "Supported recruitment workflows with role-based access through AWS Cognito and AppSync.",
         },
       ],
       stack: [
-        "NextJS",
-        "ReactJS",
-        "NodeJS",
+        "Next.js",
+        "React",
+        "Node.js",
         "TypeScript",
         "Redux Toolkit",
         "GraphQL",
@@ -285,26 +288,26 @@ export const portfolioData: PortfolioData = {
       name: "Social Media Platform Migration",
       company: "Doodle Inc.",
       category: "Migration & Performance",
-      impact: "NextJS migration work on a 7M+ user platform.",
+      impact: "Next.js migration on a platform with 7M+ registered users.",
       summary:
         "Migration work focused on improving SEO and performance for a large-scale social product.",
       proofPoints: [
         {
           label: "Challenge",
-          text: "A high-traffic ReactJS application needed a move to NextJS to improve search visibility and performance at scale.",
+          text: "A high-traffic React application needed a move to Next.js to improve search visibility and performance at scale.",
         },
         {
           label: "Contribution",
-          text: "Contributed to the ReactJS to NextJS migration and built an investor data room to track DAU and MAU.",
+          text: "Contributed to routing, component refactoring, SSR, and SSG. Collaborated on an investor analytics dashboard for daily and monthly active users.",
         },
         {
           label: "Result",
-          text: "Supported migration work on a platform serving 7M+ users while adding investor-facing reporting capabilities.",
+          text: "Supported SEO and performance improvements and helped add investor-facing reporting.",
         },
       ],
       stack: [
-        "ReactJS",
-        "NextJS",
+        "React",
+        "Next.js",
         "JavaScript",
         "Redux",
         "GraphQL",
@@ -316,7 +319,7 @@ export const portfolioData: PortfolioData = {
       name: "Concert Event Organizer Platform",
       company: "Doodle Inc.",
       category: "Ticketing Platform",
-      impact: "Coupon workflows tied to ticket sales above ৳4 crore.",
+      impact: "BDT 40M+ in single-event ticket sales.",
       summary:
         "Coupon management for a large-scale concert ticketing product across customer, backend, and admin flows.",
       proofPoints: [
@@ -326,17 +329,17 @@ export const portfolioData: PortfolioData = {
         },
         {
           label: "Contribution",
-          text: "Built coupon create, edit, validate, and tracking functionality across the frontend, backend, and admin panel.",
+          text: "Independently implemented coupon management and collaborated on validation, usage limits, tracking, and checkout integration.",
         },
         {
           label: "Result",
-          text: "Supported promotional workflows for concert ticket sales above ৳4 crore with clearer operational control.",
+          text: "Supported coupon workflows for a concert that recorded more than BDT 40M in ticket sales.",
         },
       ],
       stack: [
-        "ReactJS",
-        "NextJS",
-        "NodeJS",
+        "React",
+        "Next.js",
+        "Node.js",
         "Redux Toolkit",
         "GraphQL",
         "Material UI",
@@ -352,13 +355,14 @@ export const portfolioData: PortfolioData = {
   education: {
     degree: "BSc (Hons) in Computer Science and Engineering",
     institution: "Dhaka City College, National University",
-    years: "2017 – 2021",
+    academicSession: "2017–2021",
+    graduationYear: "2023",
   },
   achievements: {
     highlights: [
-      "ICPC 2019 participant",
+      "Participant, ICPC 2019 Asia Dhaka Regional",
       "Participant, Dhaka City College Programming Contest 2019",
-      "Finalist, Dhaka City College Programming Weekly Contest 2018",
+      "Winner, Dhaka City College Programming Weekly Contest 2018",
       "Participant, Islamic University of Technology ICT Fest 2018",
     ],
     leadership: ["Organizer & Judge, DCC CSE WEEK: 2020, 2021, 2022"],

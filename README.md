@@ -5,18 +5,20 @@ Full-Stack Software Engineer based in Dhaka, Bangladesh, with 3+ years of profes
 ## Technical Focus
 
 - Frontend: React, Next.js, JavaScript, TypeScript
-- Backend: Node.js, Express.js, REST APIs, GraphQL
+- Backend: Node.js, Express.js, REST APIs, GraphQL subscriptions, webhooks, role-based access control
 - Databases: MongoDB, MySQL, DynamoDB
-- Cloud: AWS Serverless, Azure Blob Storage
-- E-commerce: Shopify App Development and Platform Integrations
+- Cloud: AWS Lambda, AppSync, Cognito, DynamoDB, S3, SES, and Azure Blob Storage
+- E-commerce: Shopify APIs, Admin and Theme App Extensions, Shopify Functions, and App Proxy
 
 ## Professional Experience
 
-- Software Engineer — Zecodeek IT Ltd
-- Junior Software Engineer — Doodle Inc.
-- Intern Web Developer — Tiggzy IT
+- **Software Engineer, Zecodeek IT Ltd (August 2025–Present).** Build merchant dashboards, Shopify extensions, and backend integrations. Migrated image storage to Azure Blob Storage.
+- **Junior Software Engineer, Doodle Inc. (November 2023–July 2025).** Built AWS-backed recruitment workflows, contributed to a Next.js migration for a platform with 7M+ registered users, and implemented coupon management for a ticketing platform that recorded BDT 40M+ in single-event sales.
+- **Intern Web Developer, Tiggzy IT (July 2023–October 2023).** Built and deployed portfolio sites, e-commerce features, and an HR management system.
 
-My professional experience spans e-commerce, recruitment, social media, and event management platforms.
+## Education
+
+BSc (Hons) in Computer Science and Engineering, Dhaka City College, National University. Academic session 2017–2021. Graduated in 2023.
 
 ## Selected Personal Projects
 

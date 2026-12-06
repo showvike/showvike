@@ -32,7 +32,10 @@ export function EducationAchievementsSection({
             </h3>
             <p className="text-base text-muted-foreground">{education.institution}</p>
             <p className="inline-flex w-fit rounded-full border border-border/70 bg-background/70 px-3 py-1 text-sm text-muted-foreground/90">
-              {education.years}
+              Academic session {education.academicSession}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Graduated in {education.graduationYear}
             </p>
           </CardContent>
         </Card>
