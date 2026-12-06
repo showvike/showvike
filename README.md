@@ -1,30 +1,46 @@
-# Showvike Mondal Ovi Portfolio
+# Showvike Mondal Ovi
 
-Next.js portfolio site for Showvike Mondal Ovi, a software engineer based in Mirpur, Dhaka, Bangladesh.
+Full-Stack Software Engineer based in Dhaka, Bangladesh, with 3+ years of professional experience building and maintaining production-grade web applications.
 
-## Focus
+## Technical Focus
 
-- Full-stack web platforms
-- Shopify themes and apps
-- ReactJS, NextJS, JavaScript, TypeScript
-- NodeJS, ExpressJS, API architecture, database design
-- AWS services including Cognito, AppSync, Amplify, Lambda, S3, DynamoDB, and SES
+- Frontend: React, Next.js, JavaScript, TypeScript
+- Backend: Node.js, Express.js, REST APIs, GraphQL
+- Databases: MongoDB, MySQL, DynamoDB
+- Cloud: AWS Serverless, Azure Blob Storage
+- E-commerce: Shopify App Development and Platform Integrations
 
-## Experience Highlights
+## Professional Experience
 
-- Software Engineer at Zecodeek IT Ltd. working on custom Shopify stores, themes, and apps
-- Jr. Software Engineer at Doodle Inc. contributing to a global job platform, a 7M+ user migration project, and a concert ticketing platform with coupon flows tied to ৳4 crore+ sales
-- Intern Web Developer at Tiggzy IT building portfolio sites, e-commerce features, and HRM systems
+- Software Engineer — Zecodeek IT Ltd
+- Junior Software Engineer — Doodle Inc.
+- Intern Web Developer — Tiggzy IT
 
-## Resume
+My professional experience spans e-commerce, recruitment, social media, and event management platforms.
 
-[Open Resume](./public/resume.pdf)
+## Selected Personal Projects
+
+- [Language Fusion School — Frontend](https://github.com/showvike/language-fusion-school-client)
+- [Language Fusion School — Backend](https://github.com/showvike/language-fusion-school-server)
+- [Tuk Toy Store — Frontend](https://github.com/showvike/tuk-toy-store-client)
+- [Tuk Toy Store — Backend](https://github.com/showvike/tuk-toy-store-server)
+
+These projects were independently developed as programming course assignments in 2023.
+
+## Competitive Programming
+
+- Winner — DCC Programming Weekly Contest 2018
+- ICPC 2019 — Asia Dhaka Regional Participant
+- Programming Contest Organizer & Judge — DCC CSE Week, 2020–2022
+
+## Professional Links
+
+- [Portfolio](https://showvike.vercel.app/)
+- [LinkedIn](https://www.linkedin.com/in/showvike/)
+- [LeetCode](https://leetcode.com/showvike)
+- [HackerRank](https://hackerrank.com/showvike)
+- [Codeforces](https://codeforces.com/profile/showvike)
 
 ## Contact
 
-- Email: [showvike@gmail.com](mailto:showvike@gmail.com)
-- LinkedIn: [linkedin.com/in/showvike](https://linkedin.com/in/showvike)
-- GitHub: [github.com/showvike](https://github.com/showvike)
-- HackerRank: [hackerrank.com/showvike](https://hackerrank.com/showvike)
-- LeetCode: [leetcode.com/showvike](https://leetcode.com/showvike)
-- Codeforces: [codeforces.com/profile/showvike](https://codeforces.com/profile/showvike)
+Email: showvike@gmail.com
