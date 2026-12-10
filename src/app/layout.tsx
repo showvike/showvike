@@ -1,8 +1,22 @@
-import { Toaster } from "@/components/ui/toaster";
+import "@fontsource-variable/fira-code";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
 import type { Metadata } from "next";
 import { portfolioData, siteUrl } from "@/data/portfolio";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
+
+const initializeTheme = `(() => {
+  let theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  try {
+    const stored = window.localStorage.getItem("theme");
+    if (stored === "light" || stored === "dark") theme = stored;
+  } catch {
+    // The system preference still applies when storage is unavailable.
+  }
+  document.documentElement.classList.toggle("light", theme === "light");
+  document.documentElement.classList.toggle("dark", theme === "dark");
+})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -54,20 +68,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
       </head>
       <body className="bg-background text-foreground antialiased">
         <ThemeProvider>
           {children}
         </ThemeProvider>
-        <Toaster />
       </body>
     </html>
   );

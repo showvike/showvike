@@ -22,7 +22,7 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personStructuredData),
+          __html: JSON.stringify(personStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <LandingPage />

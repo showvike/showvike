@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import type { ContactInfo } from "@/data/portfolio";
 import { Github, Linkedin, Menu, X as CloseIcon } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface HeaderProps {
   contact: ContactInfo;
@@ -25,65 +25,72 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDialogElement>(null);
   const brandName = name.split(" ")[0].toLowerCase();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
-    };
+    const sections = navLinks
+      .map(({ href }) => document.getElementById(href.slice(1)))
+      .filter((section) => section !== null)
+      .reverse();
+    let frame = 0;
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    function updateNavigation() {
+      frame = 0;
+      setIsScrolled(window.scrollY > 12);
+
+      const marker = (headerRef.current?.getBoundingClientRect().bottom ?? 80) + 24;
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atBottom
+        ? sections[0]
+        : sections.find((section) => {
+            const anchorOffset = Number.parseFloat(window.getComputedStyle(section).scrollMarginTop);
+            return section.getBoundingClientRect().top <= Math.max(marker, anchorOffset + 1);
+          });
+      setActiveSection(current?.id ?? "about");
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(updateNavigation);
+    }
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("hashchange", scheduleUpdate);
+    };
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? "hidden" : "unset";
-
+    if (!isMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    function closeOnDesktop() {
+      if (desktop.matches) menuRef.current?.close();
+    }
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", closeOnDesktop);
+    closeOnDesktop();
     return () => {
-      document.body.style.overflow = "unset";
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.body.style.overflow = previousOverflow;
     };
   }, [isMenuOpen]);
 
-  useEffect(() => {
-    const getSectionIdFromHash = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (hash) {
-        setActiveSection(hash);
-      }
-    };
-
-    const sections = navLinks
-      .map((link) => document.getElementById(link.href.replace("#", "")))
-      .filter((section): section is HTMLElement => Boolean(section));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSection = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visibleSection?.target.id) {
-          setActiveSection(visibleSection.target.id);
-        }
-      },
-      {
-        rootMargin: "-30% 0px -50% 0px",
-        threshold: [0.2, 0.4, 0.6],
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    getSectionIdFromHash();
-    window.addEventListener("hashchange", getSectionIdFromHash);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("hashchange", getSectionIdFromHash);
-    };
-  }, []);
+  function openMenu() {
+    menuRef.current?.showModal();
+    setIsMenuOpen(true);
+  }
 
   return (
     <header
+      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         isScrolled
           ? "border-b border-border/70 bg-background/80 shadow-[0_14px_40px_rgba(2,6,23,0.28)] backdrop-blur-2xl"
@@ -100,12 +107,13 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
             {brandName}
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setActiveSection(link.href.replace("#", ""))}
+                aria-current={activeSection === link.href.slice(1) ? "location" : undefined}
                 className={`rounded-full px-3 py-2 text-sm font-mono transition-all duration-200 ${
                   activeSection === link.href.replace("#", "")
                     ? "bg-primary/10 text-primary"
@@ -150,28 +158,45 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
 
           <div className="md:hidden">
             <Button
+              type="button"
               variant="ghost"
               size="icon"
-              onClick={() => setIsMenuOpen((open) => !open)}
+              onClick={openMenu}
               aria-label="Toggle menu"
+              aria-haspopup="dialog"
+              aria-controls="mobile-navigation"
+              aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? (
-                <CloseIcon className="h-6 w-6 text-primary" />
-              ) : (
-                <Menu className="h-6 w-6 text-primary" />
-              )}
+              <Menu className="h-6 w-6 text-primary" />
             </Button>
           </div>
         </div>
       </div>
 
-      {isMenuOpen ? (
-        <div className="fixed inset-0 top-20 z-40 flex flex-col justify-between bg-background/95 p-6 backdrop-blur-xl md:hidden">
-          <nav className="flex flex-col gap-3 pt-8">
+      <dialog
+        ref={menuRef}
+        id="mobile-navigation"
+        aria-label="Mobile navigation"
+        onClose={(event) => setIsMenuOpen(event.currentTarget.open)}
+        className="fixed inset-x-0 bottom-0 top-20 m-0 h-[calc(100dvh-5rem)] max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-background/95 p-6 text-foreground backdrop:bg-black/30 backdrop-blur-xl"
+      >
+        <div className="flex min-h-full flex-col gap-8">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={() => menuRef.current?.close()}
+            aria-label="Close menu"
+            className="self-end"
+          >
+            <CloseIcon className="h-6 w-6 text-primary" />
+          </Button>
+          <nav aria-label="Portfolio sections" className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
+                aria-current={activeSection === link.href.slice(1) ? "location" : undefined}
                 className={`rounded-2xl px-4 py-3 text-lg font-headline font-semibold transition-colors ${
                   activeSection === link.href.replace("#", "")
                     ? "bg-primary/10 text-primary"
@@ -179,7 +204,7 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
                 }`}
                 onClick={() => {
                   setActiveSection(link.href.replace("#", ""));
-                  setIsMenuOpen(false);
+                  menuRef.current?.close();
                 }}
               >
                 {link.name}
@@ -187,7 +212,7 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
             ))}
           </nav>
 
-          <div className="space-y-5 pb-8">
+          <div className="mt-auto space-y-5">
             <Button
               variant="outline"
               size="lg"
@@ -198,7 +223,7 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
                 href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setIsMenuOpen(false)}
+                onClick={() => menuRef.current?.close()}
               >
                 Resume
               </a>
@@ -226,7 +251,7 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
             </div>
           </div>
         </div>
-      ) : null}
+      </dialog>
     </header>
   );
 }

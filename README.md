@@ -46,3 +46,14 @@ These projects were independently developed as programming course assignments in
 ## Contact
 
 Email: showvike@gmail.com
+
+## Run Locally
+
+Use Node.js 22.13 or later in the 22.x series, or Node.js 24 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open `http://localhost:9002`. Run `npm run lint` and `npm run typecheck` before submitting changes. Run `npm run build` and `npm start` to preview the production build.

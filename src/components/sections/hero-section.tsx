@@ -1,8 +1,5 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { ContactInfo, Stat } from '@/data/portfolio';
@@ -17,43 +14,6 @@ interface HeroSectionProps {
   contact: ContactInfo;
 }
 
-const sectionVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.5,
-      when: 'beforeChildren',
-      staggerChildren: 0.12,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.45,
-      ease: 'easeOut',
-    },
-  },
-};
-
-const imageVariants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: 'easeOut',
-      delay: 0.45,
-    },
-  },
-};
-
 export function HeroSection({
   id,
   name,
@@ -64,45 +24,36 @@ export function HeroSection({
   contact,
 }: HeroSectionProps) {
   return (
-    <motion.section
+    <section
       id={id}
-      className="relative flex min-h-[calc(100vh-7rem)] flex-col justify-center py-12 md:min-h-[calc(100vh-8rem)] md:py-20 lg:py-24"
-      variants={sectionVariants}
-      initial="hidden"
-      animate="visible"
+      className="hero-entrance relative flex scroll-mt-24 min-h-[calc(100vh-7rem)] flex-col justify-center py-12 md:min-h-[calc(100vh-8rem)] md:py-20 lg:py-24"
     >
       <div className="grid items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
         <div className="max-w-3xl">
-          <motion.div variants={itemVariants}>
-            <p className="mb-5 inline-flex rounded-full border border-primary/20 bg-primary/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.28em] text-primary/90 md:text-sm">
-              {title}
-            </p>
-          </motion.div>
+          <p className="mb-5 inline-flex rounded-full border border-primary/20 bg-primary/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.28em] text-primary/90 md:text-sm">
+            {title}
+          </p>
 
-          <motion.h1
+          <h1
             className="max-w-4xl text-4xl font-headline font-bold leading-[1.02] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[4.5rem]"
-            variants={itemVariants}
           >
             {name}
-          </motion.h1>
+          </h1>
 
-          <motion.h2
+          <h2
             className="mt-5 max-w-3xl text-2xl font-headline font-semibold leading-[1.15] text-muted-foreground sm:text-3xl md:text-[2.5rem]"
-            variants={itemVariants}
           >
             {headline}
-          </motion.h2>
+          </h2>
 
-          <motion.p
+          <p
             className="mt-7 max-w-2xl text-base leading-8 text-foreground/80 md:text-lg md:leading-8"
-            variants={itemVariants}
           >
             {summary}
-          </motion.p>
+          </p>
 
-          <motion.div
+          <div
             className="mt-7 flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center"
-            variants={itemVariants}
           >
             <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-border/80 bg-card/70 px-4 py-2 shadow-[0_10px_24px_rgba(2,6,23,0.12)]">
               <MapPin className="h-4 w-4 text-primary" />
@@ -115,11 +66,10 @@ export function HeroSection({
               <Mail className="h-4 w-4 text-primary" />
               <span className="min-w-0 break-all sm:break-normal">{contact.email}</span>
             </Link>
-          </motion.div>
+          </div>
 
-          <motion.div
+          <div
             className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
-            variants={itemVariants}
           >
             <Button asChild size="lg" className="btn-bc-style-filled h-12 w-full rounded-full px-6 sm:w-auto">
               <a
@@ -148,11 +98,10 @@ export function HeroSection({
                 LinkedIn
               </Link>
             </Button>
-          </motion.div>
+          </div>
 
-          <motion.div
+          <div
             className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
-            variants={itemVariants}
           >
             {stats.map((stat) => (
               <div
@@ -165,13 +114,10 @@ export function HeroSection({
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">{stat.label}</p>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          className="flex justify-center lg:justify-end"
-          variants={imageVariants}
-        >
+        <div className="flex justify-center lg:justify-end">
           <div className="relative w-full max-w-[26rem]">
             <div className="absolute -inset-6 -z-10 rounded-[2.4rem] bg-[radial-gradient(circle_at_top,rgba(45,212,191,0.32),transparent_58%)] blur-2xl" />
             <div className="relative overflow-hidden rounded-[2.2rem] border border-primary/20 bg-card/82 p-4 shadow-[0_28px_70px_rgba(2,6,23,0.42)]">
@@ -183,7 +129,7 @@ export function HeroSection({
                 height={1254}
                 sizes="(max-width: 448px) calc(100vw - 4rem), 384px"
                 className="aspect-square w-full rounded-[1.75rem] object-cover"
-                priority
+                preload
                 data-ai-hint="profile photo"
               />
               <div className="mt-4 rounded-[1.4rem] border border-border/80 bg-background/82 px-4 py-4">
@@ -196,8 +142,8 @@ export function HeroSection({
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

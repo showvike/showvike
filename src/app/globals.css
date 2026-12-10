@@ -2,97 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: var(--font-body);
-}
-
 @layer base {
   :root {
-    --font-body: "Inter", "Segoe UI", sans-serif;
-    --font-headline: "Space Grotesk", "Inter", sans-serif;
-    --font-mono: "Fira Code", "SFMono-Regular", ui-monospace, monospace;
-
-    /* Light Theme (kept for completeness, but dark is default) */
-    --background-light: 220 17% 92%; /* Light gray #E5E7EB */
-    --foreground-light: 215 25% 27%; /* Dark Slate Gray for text */
-    --card-light: 0 0% 100%; /* White */
-    --card-foreground-light: 215 25% 27%;
-    --popover-light: 0 0% 100%;
-    --popover-foreground-light: 215 25% 27%;
-    --primary-light: 160 68% 45%; /* Teal/Green */
-    --primary-foreground-light: 210 40% 98%; /* White/very light for text on primary */
-    --secondary-light: 220 10% 75%; /* Lighter gray for secondary elements */
-    --secondary-foreground-light: 215 25% 27%;
-    --muted-light: 220 15% 85%;
-    --muted-foreground-light: 215 15% 45%;
-    --accent-light: 160 68% 45%; /* Same as primary or a variation */
-    --accent-foreground-light: 210 40% 98%;
-    --destructive-light: 0 84.2% 60.2%;
-    --destructive-foreground-light: 0 0% 98%;
-    --border-light: 220 10% 80%;
-    --input-light: 0 0% 100%;
-    --ring-light: 160 68% 45%;
-
+    --font-body: "Inter Variable", "Segoe UI", sans-serif;
+    --font-headline: "Space Grotesk Variable", var(--font-body);
+    --font-mono: "Fira Code Variable", "SFMono-Regular", ui-monospace, monospace;
     --radius: 0.9rem;
 
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-  }
-
-  .dark {
-    --background: 222 83% 6%; /* Very Dark Navy/Charcoal - Original: 222 47% 11% */
-    --foreground: 210 17% 82%; /* Light Slate - Original: 210 40% 96% */
-    
-    --primary-h: 160; /* Hue for primary color (Teal/Green) */
-    --primary-s: 68%; /* Saturation for primary color */
-    --primary-l: 45%; /* Lightness for primary color */
-
-    --card: 222 70% 9%; /* Slightly Lighter Navy for cards - Original: 222 45% 16% */
-    --card-foreground: 210 17% 82%; /* Light Slate */
-    
+    color-scheme: dark;
+    --background: 222 83% 6%;
+    --foreground: 210 17% 82%;
+    --card: 222 70% 9%;
+    --card-foreground: 210 17% 82%;
     --popover: 222 83% 6%;
     --popover-foreground: 210 17% 82%;
-    
-    --primary: hsl(var(--primary-h) var(--primary-s) var(--primary-l)); /* Vibrant Teal/Green - Original: 170 75% 40% */
-    --primary-foreground: 222 83% 51%; /* Dark text on primary buttons */
-    
-    --secondary: 217 33% 17%; /* Darker blue-gray for secondary elements */
+    --primary: 160 68% 45%;
+    --primary-foreground: 222 83% 6%;
+    --secondary: 217 33% 17%;
     --secondary-foreground: 210 17% 82%;
-    
-    --muted: 222 50% 13%; /* Muted darker blue */
-    --muted-foreground: 210 15% 60%; /* Lighter muted text */
-    
-    --accent: hsl(var(--primary-h) var(--primary-s) var(--primary-l)); /* Accent same as primary */
-    --accent-foreground: 222 71% 38%;
-    
-    --destructive: 0 62% 50%;
+    --muted: 222 50% 13%;
+    --muted-foreground: 210 15% 66%;
+    --accent: 160 68% 45%;
+    --accent-foreground: 222 83% 6%;
+    --destructive: 0 62% 43%;
     --destructive-foreground: 0 0% 100%;
-    
-    --border: 217 33% 20%; /* Subtle border, slightly lighter than card */
-    --input: 222 70% 9%; /* Input bg same as card */
-    --ring: hsl(var(--primary-h) var(--primary-s) calc(var(--primary-l) + 10%)); /* Focus ring, slightly lighter teal */
+    --border: 217 33% 20%;
+    --input: 222 70% 9%;
+    --ring: 160 68% 55%;
+  }
 
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+  :root.light {
+    color-scheme: light;
+    --background: 220 17% 92%;
+    --foreground: 215 25% 27%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+    --primary: 160 78% 23%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 19% 84%;
+    --secondary-foreground: 215 25% 27%;
+    --muted: 220 15% 85%;
+    --muted-foreground: 215 20% 35%;
+    --accent: 160 42% 83%;
+    --accent-foreground: 160 78% 19%;
+    --destructive: 0 73% 43%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 80%;
+    --input: 0 0% 100%;
+    --ring: 160 75% 27%;
   }
-}
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-  html.desktop-mouse-focus .spotlight-effect {
-    opacity: 1;
-  }
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
@@ -103,18 +68,22 @@ body {
     background-attachment: fixed;
     line-height: 1.6;
   }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-headline);
     text-wrap: balance;
   }
+
   p {
     text-wrap: pretty;
   }
+
   code, pre {
     font-family: var(--font-mono);
   }
+
   ::selection {
-    background-color: hsl(var(--primary) / 0.5);
+    background-color: hsl(var(--primary) / 0.3);
     color: hsl(var(--foreground));
   }
 }
@@ -123,24 +92,30 @@ body {
   .btn-bc-style {
     @apply text-primary border-primary/80 hover:border-primary hover:bg-primary/10 focus-visible:ring-primary;
   }
+
   .btn-bc-style-filled {
-     @apply bg-primary text-primary-foreground shadow-[0_16px_30px_rgba(20,184,166,0.18)] hover:bg-primary/90 focus-visible:ring-primary;
+    @apply bg-primary text-primary-foreground shadow-[0_16px_30px_rgba(20,184,166,0.18)] hover:bg-primary/90 focus-visible:ring-primary;
   }
 }
 
-.spotlight-effect {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at var(--mouse-x) var(--mouse-y),
-    hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.15) 0%, /* Increased alpha for visibility */
-    transparent 30% /* Adjust spread of the light */
-  );
-  opacity: 0; /* Initially hidden */
-  transition: opacity 0.3s ease-in-out;
-  z-index: 0; /* Ensure it's behind content */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero-entrance {
+    animation: hero-entrance 0.55s ease-out;
+  }
+
+  @keyframes hero-entrance {
+    from {
+      opacity: 0.75;
+      transform: translateY(0.75rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
