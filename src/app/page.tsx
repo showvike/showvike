@@ -1,3 +1,4 @@
+import { VisitorTracking } from "@/components/visitor-tracking";
 import LandingPage from '@/components/landing-page';
 import { portfolioData, siteUrl } from '@/data/portfolio';
 
@@ -26,6 +27,7 @@ export default function Home() {
         }}
       />
       <LandingPage />
+      <VisitorTracking />
     </>
   );
 }
