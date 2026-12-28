@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 const key = "portfolio-analytics";
 let recorded = false;
 function record() {
-  console.log(recorded, process.env.NODE_ENV);
   if (recorded || process.env.NODE_ENV !== "production") return;
   recorded = true;
   try {
@@ -60,15 +59,20 @@ export function VisitorTracking() {
     <div className="text-center text-sm text-muted-foreground pb-4">
       <button onClick={() => setOpen(true)}>Analytics preferences</button>
       {open && (
-        <aside className="fixed bottom-4 left-4 right-4 z-[100] max-w-md rounded-2xl border bg-card p-5 text-left shadow-xl">
+        <aside className="fixed bottom-3 right-3 z-40 w-[min(22rem,94vw)] max-h-[55vh] overflow-auto rounded-2xl border bg-card p-4 text-left shadow-xl">
           <strong className="text-foreground">Allow visitor analytics?</strong>
-          <p className="my-3">
-            With permission, I store each view indefinitely, including your full
-            IP, approximate location, browser and device details, display
-            settings, language, timezone, referring site and campaign tags. A
-            local browser ID links repeat visits. You can stop future tracking
-            in Analytics preferences.
-          </p>
+          <details>
+            <summary className="cursor-pointer py-1">
+              Includes IP and device data, kept indefinitely
+            </summary>
+            <p className="my-3">
+              With permission, I store each view indefinitely, including your
+              full IP, approximate location, browser and device details, display
+              settings, language, timezone, referring site and campaign tags. A
+              local browser ID links repeat visits. You can stop future tracking
+              in Analytics preferences.
+            </p>
+          </details>
           <div className="flex gap-5 text-primary">
             <button onClick={() => choose("no")}>Decline</button>
             <button onClick={() => choose("yes")}>Allow</button>

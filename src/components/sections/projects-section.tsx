@@ -1,82 +1,110 @@
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { SectionContainer } from '@/components/ui/section-container';
-import type { FeaturedProject } from '@/data/portfolio';
-import { Layers3 } from 'lucide-react';
-
-interface ProjectsSectionProps {
-  projects: FeaturedProject[];
-}
-
-export function ProjectsSection({ projects }: ProjectsSectionProps) {
+import { portfolioData as p } from "@/data/portfolio";
+import { Store, Workflow, Users, Network, Ticket } from "lucide-react";
+function Diagram({ index }: { index: number }) {
+  const Icon = [Store, Workflow, Users, Network, Ticket][index];
   return (
-    <SectionContainer
-      title="Selected Projects"
-      id="projects"
-      description="Proof-driven snapshots from production work across Shopify, hiring, migration, and ticketing products."
+    <div
+      aria-hidden="true"
+      className="diagram"
+      style={{
+        color: ["#52f5bf", "#92baff", "#e0adff", "#74eaff", "#ffbf85"][index],
+      }}
     >
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {projects.map((project) => (
-          <Card
-            key={`${project.company}-${project.name}`}
-            className="group flex h-full flex-col overflow-hidden border-border/80 bg-card/72 shadow-[0_20px_44px_rgba(2,6,23,0.16)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/50"
-          >
-            <CardHeader className="space-y-5 p-6 pb-4 md:p-7 md:pb-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.22em] text-primary">
-                  <Layers3 className="h-3.5 w-3.5" />
-                  {project.category}
-                </div>
-                <p className="rounded-full border border-border/70 bg-background/70 px-3 py-1 text-xs text-muted-foreground">
-                  {project.company}
+      <svg viewBox="0 0 360 240" fill="none" stroke="currentColor">
+        <g opacity=".3" strokeDasharray="2 4">
+          <path d="M0 120H360M180 0V240" />
+          <circle cx="180" cy="120" r="100" />
+        </g>
+        {index === 0 &&
+          [0, 1, 2].map((i) => (
+            <g
+              key={i}
+              transform={
+                "translate(" + (55 + i * 25) + " " + (30 + i * 20) + ")"
+              }
+            >
+              <rect width="175" height="126" rx="8" fill="#101d20" />
+              <path d="M0 18H175M10 9H28M115 45H160M115 58H146M115 95H155" />
+            </g>
+          ))}
+        {index > 0 &&
+          index < 4 &&
+          Array.from({ length: [0, 4, 3, 12][index] }, (_, i) => {
+            const angle = (i * Math.PI * 2) / [0, 4, 3, 12][index] + 0.78;
+            const x = 180 + 132 * Math.cos(angle),
+              y = 120 + 91 * Math.sin(angle);
+            return (
+              <g key={i}>
+                <path
+                  d={
+                    "M180 120 " +
+                    (index === 1 ? "H" + x + "V" + y : "L" + x + " " + y)
+                  }
+                />
+                <circle cx={x} cy={y} r={index === 3 ? 6 : 16} fill="#09111c" />
+                {index === 2 && <Users x={x - 10} y={y - 10} size={20} />}
+              </g>
+            );
+          })}
+        {index === 4 && (
+          <g transform="rotate(-12 180 120)">
+            <rect
+              x="58"
+              y="55"
+              width="244"
+              height="130"
+              rx="10"
+              fill="#261f19"
+            />
+            <path d="M240 55V185" strokeDasharray="4 5" />
+            {Array.from({ length: 12 }, (_, i) => (
+              <path
+                key={i}
+                d={"M" + (254 + i * 3) + " 78v84"}
+                strokeWidth={(i % 3) + 1}
+              />
+            ))}
+          </g>
+        )}
+        <circle cx="180" cy="120" r="43" fill="#080e15" />
+        <Icon x="160" y="100" size={40} strokeWidth={1.3} />
+      </svg>
+    </div>
+  );
+}
+export function ProjectsSection() {
+  return (
+    <section id="projects">
+      <h2>Selected projects</h2>
+      {p.featuredProjects.map((a, i) => (
+        <article key={a.name} className="project reveal">
+          <Diagram index={i} />
+          <div>
+            <div className="label">
+              0{i + 1} / {a.category}
+            </div>
+            <h3>{a.name}</h3>
+            <small>{a.company}</small>
+            <p className="my-4">{a.impact}</p>
+            <p className="text-muted-foreground">{a.summary}</p>
+            <details>
+              <summary>Project details</summary>
+              {a.proofPoints.map((t) => (
+                <p key={t.label} className="my-4">
+                  <b>{t.label}</b> · {t.text}
                 </p>
-              </div>
-              <div className="space-y-3">
-                <CardTitle className="text-2xl font-headline tracking-tight text-foreground transition-colors group-hover:text-primary">
-                  {project.name}
-                </CardTitle>
-                <Badge className="w-fit rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-primary hover:bg-primary/10">
-                  {project.impact}
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="flex flex-1 flex-col p-6 pt-0 md:p-7 md:pt-0">
-              <div className="rounded-[1.2rem] border border-border/70 bg-background/55 p-4">
-                <p className="text-sm font-medium leading-7 text-foreground/90 md:text-[15px]">
-                  {project.summary}
-                </p>
-              </div>
-              <ul className="mt-5 space-y-3.5 text-sm leading-7 text-muted-foreground">
-                {project.proofPoints.map((point) => (
-                  <li
-                    key={`${project.name}-${point.label}`}
-                    className="flex gap-3 rounded-[1.1rem] border border-border/60 bg-background/35 p-4"
-                  >
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                    <div>
-                      <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary/80">
-                        {point.label}
-                      </span>
-                      <p className="mt-1">{point.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-border/60 pt-5">
-                {project.stack.map((tech) => (
-                  <Badge
-                    key={tech}
-                    variant="secondary"
-                    className="rounded-full border border-border/80 bg-background/80 px-2.5 py-1 text-xs text-foreground"
-                  >
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </SectionContainer>
+              ))}
+            </details>
+            <div className="flex flex-wrap gap-2">
+              {a.stack.map((s) => (
+                <span className="tag" key={s}>
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
   );
 }

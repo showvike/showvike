@@ -1,0 +1,519 @@
+.dark:has(.folio) {
+  --background: 220 30% 4%;
+  --foreground: 210 18% 96%;
+  --primary: 159 89% 64%;
+  --muted-foreground: 215 14% 70%;
+}
+.folio {
+  overflow: clip;
+  background: hsl(var(--background));
+  counter-reset: chapter;
+  line-height: 1.65;
+  --mint: hsl(var(--primary));
+  --muted-text: hsl(var(--muted-foreground));
+}
+.folio .wrap {
+  width: min(88%, 1220px);
+  margin: auto;
+}
+.folio em {
+  font-style: normal;
+  color: var(--mint);
+}
+.folio :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
+}
+.folio header a:first-child[href="#top"],
+.loader {
+  font: 700 1.7rem var(--font-headline);
+  letter-spacing: -0.08em;
+  color: inherit;
+}
+.folio header .pill {
+  padding: 8px 18px;
+}
+.folio header nav a {
+  font-family: var(--font-body);
+  background: none;
+  position: relative;
+}
+.folio header nav a:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  background: var(--mint);
+  transform: scaleX(0);
+  transition: 0.3s;
+}
+.folio nav a[aria-current]:after {
+  transform: scaleX(1);
+}
+.folio dialog[open] nav a {
+  font: 500 2rem var(--font-headline);
+  animation: enter 0.45s both;
+}
+.folio dialog nav a:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.folio dialog nav a:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.folio dialog nav a:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.folio dialog nav a:nth-child(5) {
+  animation-delay: 0.2s;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--background));
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 90;
+  font-size: 4rem;
+  color: var(--mint);
+}
+.loader:after {
+  content: "";
+  position: absolute;
+  top: 58%;
+  height: 1px;
+  width: 10rem;
+  background: var(--mint);
+  transform: scaleX(0);
+}
+@keyframes sweep {
+  to {
+    transform: scaleX(1);
+  }
+}
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding: 120px 0 32px;
+  min-height: 100svh;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 -20vw;
+  background:
+    linear-gradient(90deg, transparent 99%, currentColor 99%),
+    linear-gradient(transparent 99%, currentColor 99%);
+  background-size: 78px 78px;
+  opacity: 0.045;
+  mask-image: radial-gradient(ellipse at 72% 44%, black, transparent 70%);
+}
+.status,
+.label,
+.folio h2:before {
+  font: 500 0.74rem var(--font-mono);
+  color: var(--mint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  align-items: center;
+  gap: 12px;
+}
+.status {
+  display: flex;
+}
+.status i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #52f5bf18,
+    0 0 16px currentColor;
+  animation: pulse 2s 2;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.folio h1 {
+  font-weight: 650;
+  font-size: clamp(2.65rem, 14vw, 7.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.078em;
+  margin: 28px 0;
+}
+.role {
+  font: 500 clamp(1.13rem, 2vw, 1.85rem) var(--font-headline);
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+  color: var(--mint);
+}
+.pill,
+.filter,
+.tag,
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid hsl(var(--foreground) / 0.2);
+  border-radius: 99px;
+  font-size: 0.875rem;
+  padding: 12px 21px;
+  font-weight: 550;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background 0.25s;
+}
+.pill svg,
+.herofoot svg,
+footer svg {
+  width: 18px;
+}
+.folio a:hover,
+.skill:hover,
+.filter:hover,
+.pill:hover {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.folio .solid,
+.filter[aria-pressed="true"] {
+  background: var(--mint);
+  color: hsl(var(--background));
+  border-color: transparent;
+}
+.folio .solid:hover {
+  color: hsl(var(--background));
+  box-shadow: 0 0 32px #52f5bf38;
+}
+.orbit {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 490px);
+  justify-self: center;
+  isolation: isolate;
+}
+.halo {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse, hsl(var(--primary) / 0.25), transparent 60%),
+    radial-gradient(ellipse at 70% 30%, #66c8ff15, transparent 55%);
+}
+.portrait {
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #d5e2e1;
+}
+.portrait img {
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: luminosity;
+}
+.satellite {
+  position: absolute;
+  top: 18%;
+  left: 8%;
+  font: 600 clamp(1rem, 2vw, 1.65rem) var(--font-mono);
+  background: hsl(var(--card));
+  color: var(--mint);
+  border: 1px solid currentColor;
+  width: 14%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 28%;
+  transform: rotate(-12deg);
+}
+.satellite:last-child {
+  top: 70%;
+  left: 79%;
+  transform: rotate(12deg);
+}
+.herofoot {
+  display: flex;
+  justify-content: space-between;
+  align-self: end;
+  align-items: center;
+  grid-column: 1/-1;
+  color: var(--muted-text);
+  font-size: 0.8rem;
+  position: relative;
+}
+.herofoot .label {
+  color: inherit;
+  font-size: 0.65rem;
+}
+.folio section[id] {
+  border-top: 1px solid hsl(var(--border));
+  padding: clamp(64px, 8vw, 120px) 0;
+  scroll-margin-top: 76px;
+  counter-increment: chapter;
+}
+.folio h2 {
+  font-size: clamp(2rem, 5vw, 4.6rem);
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+  font-weight: 600;
+  margin-bottom: 3rem;
+}
+.folio h2:before {
+  display: block;
+  content: "/ 0" counter(chapter);
+  margin-bottom: 20px;
+}
+.folio h3,
+.platform {
+  font: 550 clamp(1.5rem, 2.6vw, 2.45rem)/1.15 var(--font-headline);
+  letter-spacing: -0.045em;
+  margin: 14px 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  color: var(--muted-text);
+  font-size: 0.88rem;
+  margin-top: 3rem;
+}
+.stats strong,
+.year {
+  display: block;
+  font: 550 clamp(1.4rem, 3.55vw, 3.2rem) var(--font-headline);
+  letter-spacing: -0.065em;
+  color: var(--mint);
+  margin-bottom: 8px;
+}
+.filter,
+.skill {
+  padding: 8px 14px;
+  font-size: 0.83rem;
+}
+.skill,
+.tag {
+  border-radius: 8px;
+  background: hsl(var(--foreground) / 0.035);
+  border-color: transparent;
+}
+.skill svg,
+.platform svg {
+  color: var(--mint);
+  transition: transform 0.3s;
+}
+.skill:hover svg {
+  transform: rotate(-12deg) scale(1.2);
+}
+.career {
+  position: relative;
+  border-left: 1px solid hsl(var(--border));
+  padding-left: 7%;
+}
+.progress {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: var(--mint);
+}
+.career article {
+  position: relative;
+  margin-bottom: 54px;
+}
+.career article:before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: calc(-7.53% - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 14px #52f5bf77;
+}
+.project {
+  padding: 48px 0;
+  border-top: 1px solid hsl(var(--border));
+  perspective: 1000px;
+}
+.diagram {
+  background:
+    radial-gradient(
+      ellipse,
+      color-mix(in srgb, currentColor 17%, transparent),
+      transparent 72%
+    ),
+    #090f17;
+  border-radius: 22px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.diagram svg {
+  transition: transform 0.5s;
+}
+.diagram:hover > svg {
+  transform: scale(1.06);
+}
+.project summary {
+  cursor: pointer;
+  color: var(--mint);
+  margin: 18px 0;
+}
+.tag {
+  font: 400 0.75rem var(--font-mono);
+  padding: 6px 9px;
+}
+.platform {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 25px 0;
+  border-top: 1px solid hsl(var(--border));
+}
+.platform:hover svg:last-child {
+  transform: translate(4px, -4px);
+}
+.year {
+  font-size: 5rem;
+}
+#contact {
+  text-align: center;
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+}
+#contact h2 {
+  font-size: clamp(3rem, 7vw, 7rem);
+}
+@media (min-width: 800px) {
+  .hero {
+    grid-template-columns: 53% 47%;
+    grid-template-rows: 1fr auto;
+    column-gap: 0;
+  }
+  .folio h1 {
+    font-size: min(8.55vw, 118px);
+  }
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .split,
+  .project {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 6%;
+    align-items: start;
+  }
+  #experience h2 {
+    position: sticky;
+    top: 120px;
+  }
+  .project {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .project:nth-child(odd) .diagram {
+    order: 1;
+  }
+}
+@media (max-width: 480px) {
+  .folio .wrap {
+    width: 90%;
+  }
+  .hero .pill {
+    padding: 10px 13px;
+    font-size: 0.8rem;
+  }
+  .herofoot {
+    font-size: 0.7rem;
+  }
+  .folio header .pill {
+    padding: 7px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio *,
+  .folio *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio .loader {
+    animation: curtain 0.95s both;
+  }
+  .folio .loader span {
+    animation: enter 0.35s both;
+  }
+  .folio .loader span:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .folio .loader span:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .folio .loader:after {
+    animation: sweep 0.6s both;
+  }
+  .entered .intro {
+    animation: enter 0.65s ease-out both;
+    animation-delay: calc(0.59s + var(--step, 0s));
+  }
+  .hero h1 .intro {
+    --step: 0.07s;
+  }
+  .hero h1 .intro:last-child {
+    --step: 0.14s;
+  }
+  .hero .role {
+    --step: 0.21s;
+  }
+  .hero .role + p {
+    --step: 0.28s;
+  }
+  .hero .intro.flex {
+    --step: 0.35s;
+  }
+  @keyframes curtain {
+    0%,
+    56% {
+      visibility: visible;
+      transform: none;
+    }
+    99% {
+      visibility: visible;
+    }
+    100% {
+      transform: translateY(-101%);
+      visibility: hidden;
+    }
+  }
+}
+.folio .herofoot a,
+.folio footer a {
+  min-height: 36px;
+  min-width: 25px;
+  align-items: center;
+}
+.folio .herofoot a:not(.label),
+.folio footer a {
+  display: inline-flex;
+}
+aside button {
+  min-height: 40px;
+  min-width: 56px;
+}

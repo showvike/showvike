@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 const initializeTheme = `(() => {
-  let theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  let theme = "dark";
   try {
     const stored = window.localStorage.getItem("theme");
     if (stored === "light" || stored === "dark") theme = stored;

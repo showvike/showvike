@@ -27,7 +27,10 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
   const [activeSection, setActiveSection] = useState("about");
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDialogElement>(null);
-  const brandName = name.split(" ")[0].toLowerCase();
+  const brandName = name
+    .split(" ")
+    .map((part) => part[0])
+    .join("");
 
   useEffect(() => {
     const sections = navLinks
@@ -40,13 +43,21 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
       frame = 0;
       setIsScrolled(window.scrollY > 12);
 
-      const marker = (headerRef.current?.getBoundingClientRect().bottom ?? 80) + 24;
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const marker =
+        (headerRef.current?.getBoundingClientRect().bottom ?? 80) + 24;
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
       const current = atBottom
         ? sections[0]
         : sections.find((section) => {
-            const anchorOffset = Number.parseFloat(window.getComputedStyle(section).scrollMarginTop);
-            return section.getBoundingClientRect().top <= Math.max(marker, anchorOffset + 1);
+            const anchorOffset = Number.parseFloat(
+              window.getComputedStyle(section).scrollMarginTop,
+            );
+            return (
+              section.getBoundingClientRect().top <=
+              Math.max(marker, anchorOffset + 1)
+            );
           });
       setActiveSection(current?.id ?? "about");
     }
@@ -70,7 +81,7 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
   useEffect(() => {
     if (!isMenuOpen) return;
     const previousOverflow = document.body.style.overflow;
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     function closeOnDesktop() {
       if (desktop.matches) menuRef.current?.close();
     }
@@ -97,23 +108,29 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="wrap">
         <div className="flex h-20 items-center justify-between gap-4">
           <Link
-            href="/"
+            href="#top"
             className="font-mono text-lg font-semibold tracking-[0.18em] text-primary transition-colors duration-300 hover:text-foreground"
-            aria-label={`${name} home`}
+            aria-label={`SMO. ${name} home`}
           >
             {brandName}
+            <em>.</em>
           </Link>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-1 lg:flex"
+          >
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setActiveSection(link.href.replace("#", ""))}
-                aria-current={activeSection === link.href.slice(1) ? "location" : undefined}
+                aria-current={
+                  activeSection === link.href.slice(1) ? "location" : undefined
+                }
                 className={`rounded-full px-3 py-2 text-sm font-mono transition-all duration-200 ${
                   activeSection === link.href.replace("#", "")
                     ? "bg-primary/10 text-primary"
@@ -123,40 +140,19 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
                 {link.name}
               </Link>
             ))}
-            <div className="ml-3 flex items-center gap-2 rounded-full border border-border/70 bg-card/55 px-2 py-1 shadow-[0_8px_24px_rgba(2,6,23,0.14)]">
-              <ThemeToggle />
-              <Link
-                href={contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
-              >
-                <Github size={18} />
-              </Link>
-              <Link
-                href={contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
-              >
-                <Linkedin size={18} />
-              </Link>
-              <Button
-                variant="outline"
-                size="sm"
-                asChild
-                className="btn-bc-style rounded-full px-5 font-mono shadow-none"
-              >
-                <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
-                  Resume
-                </a>
-              </Button>
-            </div>
           </nav>
-
-          <div className="md:hidden">
+          <div className="flex items-center gap-3 ml-auto lg:ml-0">
+            <ThemeToggle />
+            <a
+              className="pill"
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Resume ↗
+            </a>
+          </div>
+          <div className="lg:hidden">
             <Button
               type="button"
               variant="ghost"
@@ -178,7 +174,7 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
         id="mobile-navigation"
         aria-label="Mobile navigation"
         onClose={(event) => setIsMenuOpen(event.currentTarget.open)}
-        className="fixed inset-x-0 bottom-0 top-20 m-0 h-[calc(100dvh-5rem)] max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-background/95 p-6 text-foreground backdrop:bg-black/30 backdrop-blur-xl"
+        className="fixed inset-x-0 bottom-0 top-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-background/95 p-6 text-foreground backdrop:bg-black/30 backdrop-blur-xl"
       >
         <div className="flex min-h-full flex-col gap-8">
           <Button
@@ -196,7 +192,9 @@ export function Header({ contact, name, resumeUrl }: HeaderProps) {
               <Link
                 key={link.name}
                 href={link.href}
-                aria-current={activeSection === link.href.slice(1) ? "location" : undefined}
+                aria-current={
+                  activeSection === link.href.slice(1) ? "location" : undefined
+                }
                 className={`rounded-2xl px-4 py-3 text-lg font-headline font-semibold transition-colors ${
                   activeSection === link.href.replace("#", "")
                     ? "bg-primary/10 text-primary"
